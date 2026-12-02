@@ -1,0 +1,28 @@
+#!/bin/bash
+set -euo pipefail
+
+if ! command -v brew &>/dev/null; then
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+brew bundle --file=- <<BREWFILE
+brew "age"
+brew "awscli"
+brew "chezmoi"
+brew "herdr"
+brew "just"
+brew "kind"
+brew "kubernetes-cli"
+brew "neovim"
+brew "rclone"
+brew "typst"
+brew "uv"
+brew "wireguard-tools"
+brew "yazi"
+cask "firefox"
+cask "font-jetbrains-mono-nerd-font"
+cask "ghostty"
+cask "keepassxc"
+cask "tailscale-app"
+BREWFILE

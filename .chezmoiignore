@@ -2,3 +2,15 @@
 **/*.bak.*
 **/*.log
 **/target
+
+{{ if eq .chezmoi.os "darwin" }}
+# Every script is Linux/Omarchy-only except these
+.chezmoiscripts/*
+!.chezmoiscripts/setup_ssh_key.sh
+!.chezmoiscripts/install_packages_darwin.sh
+.config/hypr
+.config/systemd
+.config/xdg-terminals.list
+{{ else }}
+.chezmoiscripts/install_packages_darwin.sh
+{{ end }}

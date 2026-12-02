@@ -4,7 +4,7 @@ config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
 # Font
 font-family = "JetBrainsMono Nerd Font"
 font-style = Regular
-font-size = 9
+font-size = {{ if eq .chezmoi.os "darwin" }}13{{ else }}9{{ end }}
 
 # Window
 window-theme = ghostty
@@ -42,5 +42,10 @@ keybind = control+alt+arrow_down=goto_split:down
 # Slowdown mouse scrolling
 mouse-scroll-multiplier = 0.95
 
+{{ if eq .chezmoi.os "linux" -}}
 # Fix general slowness on hyprland (https://github.com/ghostty-org/ghostty/discussions/3224)
 async-backend = epoll
+{{- else if eq .chezmoi.os "darwin" -}}
+# Left Option sends Alt (herdr/tmux bindings); right Option still types @, [, etc.
+macos-option-as-alt = left
+{{- end }}
