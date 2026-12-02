@@ -14,3 +14,11 @@
 {{ else }}
 .chezmoiscripts/install_packages_darwin.sh
 {{ end }}
+
+{{ if ne .chezmoi.hostname "archlinux" }}
+# Google Drive via rclone only on this machine
+.config/rclone
+.config/systemd/user/rclone-gdrive.service
+.chezmoiscripts/install_rclone.sh
+.chezmoiscripts/setup_rclone_mount.sh
+{{ end }}
